@@ -1,248 +1,251 @@
 # OmniCore-SDR-Hardware
 
-> **使用警告：未经许可，严禁发射。** 本开源项目仅供学习与研究使用。未经依法许可，严禁使用本设备进行无线电发射。使用者应遵守所在地无线电管理规定，不得干扰合法无线电业务。
+**English** · [简体中文](README.zh-CN.md)
 
-OmniCore SDR 是一款基于 **AD9361 + Zynq-7020 + CH32H417** 的软件无线电收发平台，采用 8 层 PCB，集成双收双发射频链路、USB 3.0 高速通信、千兆以太网、外部参考时钟与独立 USB 调试接口。
+> **Warning: do not transmit without a license.** This open-source project is for learning and research only. Do not use this device to transmit radio signals unless you hold the license required by law. Follow the radio regulations where you are, and do not interfere with licensed radio services.
 
-本仓库提供硬件设计源文件与外壳结构文件，包括 Altium Designer 工程、原理图、PCB、集成元件库，以及 FDM / CNC 两套外壳的 STEP、STL 和配套图纸。固件、板端 Linux 和上位机分别维护在配套仓库中。
+OmniCore SDR is a software-defined radio transceiver built on **AD9361 + Zynq-7020 + CH32H417**. The 8-layer board carries two receive and two transmit RF chains, high-speed USB 3.0, Gigabit Ethernet, an external reference clock input, and a separate USB debug port.
+
+This repository holds the hardware design sources and the enclosure files: the Altium Designer project, schematics, PCB, and integrated component library, plus STEP, STL, and drawings for both an FDM and a CNC enclosure. Firmware, the board-side Linux, and the host software live in their own repositories.
 
 <p align="center">
-  <img src="docs/images/omnicore-sdr-overview.webp" alt="OmniCore SDR 项目展示" width="720" />
+  <img src="docs/images/omnicore-sdr-overview.webp" alt="OmniCore SDR project overview" width="720" />
 </p>
 
-## 目录
+## Contents
 
-- [硬件概览](#hardware-overview)
-- [硬件架构](#hardware-architecture)
-- [工程与原理图文件](#design-files)
-- [PCB 工艺](#pcb)
-- [3D 模型与外壳文件](#enclosure)
-- [配套仓库](#related-projects)
-- [开源协议](#license)
+- [Hardware overview](#hardware-overview)
+- [Hardware architecture](#hardware-architecture)
+- [Project and schematic files](#design-files)
+- [PCB fabrication](#pcb)
+- [3D models and enclosure files](#enclosure)
+- [Related repositories](#related-projects)
+- [License](#license)
 
 <a id="hardware-overview"></a>
 
-## 硬件概览
+## Hardware overview
 
-OmniCore SDR 围绕高速 IQ 数据传输、ADI 软件生态兼容以及灵活的时钟接口设计。USB 3.0 用于连接配套上位机；千兆以太网配合板端 Linux 提供 libiio 接口，可接入 GNU Radio、IIO Oscilloscope、pyadi-iio 等工具。
+OmniCore SDR is designed around high-speed IQ transfer, compatibility with the ADI software ecosystem, and flexible clocking. USB 3.0 connects to the OmniCore host software; Gigabit Ethernet, together with the board-side Linux, exposes a libiio interface for tools such as GNU Radio, IIO Oscilloscope, and pyadi-iio.
 
 <p align="center">
-  <img src="docs/images/pcb-top-view.png" alt="OmniCore SDR 主板正面 3D 俯视图，右侧射频接口从上到下依次为 TX1、RX1、RX2、TX2" width="960" />
+  <img src="docs/images/pcb-top-view.png" alt="3D top view of the OmniCore SDR main board; the RF connectors on the right are, from top to bottom, TX1, RX1, RX2, TX2" width="960" />
 </p>
 
-| 项目 | 配置与说明 |
+| Item | Configuration and notes |
 | --- | --- |
-| 射频收发器 | AD9361，2 路接收、2 路发射 |
-| 采样率 | AD9361 配置下，每通道最高 61.44 MSPS；实际数据传输能力取决于通道组合、数据格式及配套固件 |
-| 主控 | Zynq-7020（XC7Z020-2CLG400I），PL 负责高速数据处理，PS 负责系统与板级控制 |
-| USB 桥接 | CH32H417，USB 3.0，链路标称速率 5 Gbit/s |
-| 内存 | 两颗 MT41K256M16 DDR3L，32 bit 总线，合计 1 GiB |
-| 启动与存储 | QSPI Flash、SD 卡 |
-| 网络 | RTL8211FD 千兆以太网 PHY + RJ45 |
-| 调试接口 | FT2232H，独立 USB 接口提供 JTAG / UART |
-| 参考时钟 | 板载 40 MHz，支持外部 10 MHz 参考输入 |
-| 同步与本振 | PPS 输入，RX / TX 独立外部本振接口 |
-| 板级外设 | 温度监测、风扇接口、按键及 RGB 状态指示 |
-| PCB | 8 层 FR4，成品板厚 1.6 mm |
+| RF transceiver | AD9361, 2 receive and 2 transmit channels |
+| Sample rate | Up to 61.44 MSPS per channel as configured on the AD9361; usable throughput depends on the channel combination, data format, and firmware |
+| Processor | Zynq-7020 (XC7Z020-2CLG400I); the PL handles high-speed data, the PS handles system and board control |
+| USB bridge | CH32H417, USB 3.0, 5 Gbit/s nominal link rate |
+| Memory | Two MT41K256M16 DDR3L, 32-bit bus, 1 GiB total |
+| Boot and storage | QSPI flash, SD card |
+| Network | RTL8211FD Gigabit Ethernet PHY + RJ45 |
+| Debug | FT2232H on a separate USB port, providing JTAG / UART |
+| Reference clock | 40 MHz on board; external 10 MHz reference input |
+| Sync and LO | PPS input; separate external LO inputs for RX and TX |
+| Board peripherals | Temperature monitoring, fan header, button, and RGB status LEDs |
+| PCB | 8-layer FR4, 1.6 mm finished thickness |
 
-61.44 MSPS 表示每通道采样率，不等同于可用射频带宽。如采用其他 AD936x 型号，通道数、频率范围与带宽应以实际装配器件为准。
+61.44 MSPS is the per-channel sample rate, not the usable RF bandwidth. If another AD936x part is fitted, the channel count, frequency range, and bandwidth follow that part.
 
 <a id="hardware-architecture"></a>
 
-## 硬件架构
+## Hardware architecture
 
 <p align="center">
-  <img src="docs/images/hardware-architecture.webp" alt="OmniCore SDR 总体硬件架构" width="960" />
+  <img src="docs/images/hardware-architecture.webp" alt="OmniCore SDR hardware architecture" width="960" />
 </p>
 
-### 射频与 IQ 数据链路
+### RF and IQ data path
 
-AD9361 通过匹配及巴伦网络连接射频接口，在芯片内部完成增益调整、上下变频、模数 / 数模转换及数字滤波。接收与发射 IQ 数据通过 LVDS 数据线、帧同步和接口时钟与 ZYNQ PL 交换，射频参数通过 SPI 及控制信号配置。
+The AD9361 connects to the RF ports through matching and balun networks, and handles gain control, up/down conversion, A/D and D/A conversion, and digital filtering on chip. RX and TX IQ data move between the AD9361 and the Zynq PL over LVDS data lines with frame sync and interface clock; RF settings are configured over SPI and control lines.
 
-PL 完成 IQ 数据整理、缓冲与格式处理后，通过 32 bit UHSIF 总线及握手信号连接 CH32H417，再由 USB 3.0 传输至主机。配套固件支持 12 bit 紧凑打包及 8 bit 数据格式。
+After the PL arranges, buffers, and formats the IQ data, it passes it over a 32-bit UHSIF bus with handshake lines to the CH32H417, which sends it to the host over USB 3.0. The firmware supports a packed 12-bit format and an 8-bit format.
 
-### ZYNQ 与系统外设
+### Zynq and system peripherals
 
-Zynq-7020 的 PS 端负责射频初始化、参数配置、板级控制和系统管理，可配合裸机 no-OS 或板端 Linux 使用。外围包括 DDR3L、QSPI Flash、SD 卡、千兆以太网，以及基于 FT2232H 的 JTAG / UART 调试电路。
+The Zynq-7020 PS handles RF initialization, configuration, board control, and system management, running either bare-metal no-OS or the board-side Linux. Its peripherals include DDR3L, QSPI flash, an SD card, Gigabit Ethernet, and the FT2232H-based JTAG / UART debug circuit.
 
-**QSPI 选型说明：** 原设计标注 W25Q256，项目装配说明要求使用 **N25Q256 或 W25Q128**；选用时应与配套启动工程及镜像容量保持一致。
+**QSPI part choice:** the original design is annotated W25Q256, but the project's assembly notes call for **N25Q256 or W25Q128**. Whichever you fit must match the boot project and image size.
 
-### USB 与 Type-C 接口
+### USB and Type-C
 
-CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220 完成 CC 检测与 SuperSpeed 差分通道切换，并配置 USB ESD 保护器件。高速数据口与 FT2232H 调试口各自承担数据通信和调试功能。
+The CH32H417 bridges high-speed data and handles device control. The Type-C port uses an HD3SS3220 for CC detection and SuperSpeed lane switching, with USB ESD protection. The high-speed data port and the FT2232H debug port serve data and debugging respectively.
 
-板卡使用 USB 提供的 5 V 电源，可用供电电流取决于供电端、线缆及 Type-C 电流声明。
+The board runs from USB 5 V; the current available depends on the source, the cable, and the Type-C current advertisement.
 
-### 参考时钟与同步
+### Reference clock and sync
 
-- **板载参考：** 以 40 MHz 振荡器为核心，为 AD9361 提供参考时钟。
-- **外部参考：** 输入外部 10 MHz 后，ADF4002 通过鉴频鉴相及电荷泵环路调节板载振荡器，AD9361 仍使用 40 MHz 参考。
-- **PPS 输入：** 为频偏、相位测量及配套固件的晶振驯服提供输入。
-- **外部本振：** RX 和 TX 分别引出外部 LO 接口，可结合器件配置独立选择内部或外部本振。
+- **On-board reference:** a 40 MHz oscillator provides the AD9361 reference clock.
+- **External reference:** with an external 10 MHz applied, an ADF4002 phase-frequency detector and charge-pump loop disciplines the on-board oscillator; the AD9361 still runs from the 40 MHz reference.
+- **PPS input:** used for frequency-offset and phase measurement, and for oscillator disciplining in the firmware.
+- **External LO:** RX and TX each have their own external LO input; internal or external LO is selected per path in the device configuration.
 
-仅使用 PPS 时，配套固件可通过 CH32 的 DAC 调谐晶振；接入外部 10 MHz 时，由固件协调释放 DAC 调谐节点，交给 ADF4002 环路控制。参考时钟、PPS 与外部 LO 分别承担不同功能。
+With PPS only, the firmware tunes the oscillator through the CH32 DAC. With an external 10 MHz, the firmware releases the DAC tuning node and hands control to the ADF4002 loop. The reference clock, PPS, and external LO each serve a different purpose.
 
-### 电源架构
+### Power architecture
 
-两路 USB 的 5 V 输入经 LTC4353 与外置 MOSFET 汇流，形成主电源。后级采用多路降压、低噪声 LDO 与分域滤波，分别为数字逻辑、DDR3L、射频及外围器件供电。
+The 5 V inputs from both USB ports are combined by an LTC4353 with external MOSFETs to form the main rail. Downstream, several buck converters, low-noise LDOs, and per-domain filtering supply the digital logic, DDR3L, RF, and peripherals.
 
-| 电源域 | 主要器件 | 用途 |
+| Power domain | Main parts | Purpose |
 | --- | --- | --- |
-| 5 V 主母线 | LTC4353 + 外置 MOSFET | 两路 USB 输入汇流，供给后级电源 |
-| 1.0 V | LTM4622，两路输出并联 | ZYNQ 核心及 BRAM 电源 |
-| 1.8 V | TPS82130 | ZYNQ 辅助 / 部分 I/O、AD9361 接口及射频 LDO 输入 |
-| 3.3 V | TPS82130 | CH32、时钟、QSPI、SD 等外围电路 |
-| 1.35 V | TPS82130 | DDR3L 及 ZYNQ DDR I/O |
-| 1V3_A / 1V3_B | 两颗 TPS7A94 | AD9361 射频相关电源域 |
-| DDRVTT / VTTREF | TPS51200 | DDR 终端电源与参考 |
+| 5 V main bus | LTC4353 + external MOSFETs | Combines both USB inputs and feeds the downstream regulators |
+| 1.0 V | LTM4622, two outputs in parallel | Zynq core and BRAM |
+| 1.8 V | TPS82130 | Zynq auxiliary / some I/O, AD9361 interface, and RF LDO input |
+| 3.3 V | TPS82130 | CH32, clocks, QSPI, SD, and other peripherals |
+| 1.35 V | TPS82130 | DDR3L and Zynq DDR I/O |
+| 1V3_A / 1V3_B | Two TPS7A94 | AD9361 RF supply domains |
+| DDRVTT / VTTREF | TPS51200 | DDR termination supply and reference |
 
-电源使能按 1.0 V → 1.8 V → 3.3 V / 1.35 V 的顺序组织。
+Rails are enabled in the order 1.0 V → 1.8 V → 3.3 V / 1.35 V.
 
 <a id="design-files"></a>
 
-## 工程与原理图文件
+## Project and schematic files
 
-硬件设计使用 **Altium Designer**。从 [OmniCore_SDR.PrjPcb](OmniCore_SDR.PrjPcb) 打开工程，可以统一查看原理图、PCB 与配套库文件。
+The hardware is designed in **Altium Designer**. Open the project from [OmniCore_SDR.PrjPcb](OmniCore_SDR.PrjPcb) to see the schematics, PCB, and libraries together.
 
-### 工程、PCB 与元件库
+### Project, PCB, and library
 
-| 文件 | 内容与用途 |
+| File | Contents and purpose |
 | --- | --- |
-| [OmniCore_SDR.PrjPcb](OmniCore_SDR.PrjPcb) | Altium PCB 工程入口，组织原理图、PCB、元件库及工程设置。 |
-| [OmniCore_SDR.PcbDoc](OmniCore_SDR.PcbDoc) | 主板 PCB 设计，包含板框、器件布局、布线、层叠及设计规则。 |
-| [OmniCore_SDR.IntLib](OmniCore_SDR.IntLib) | 配套集成元件库，用于工程中的器件符号、封装及关联模型。 |
+| [OmniCore_SDR.PrjPcb](OmniCore_SDR.PrjPcb) | Altium PCB project entry point; ties together the schematics, PCB, libraries, and project settings. |
+| [OmniCore_SDR.PcbDoc](OmniCore_SDR.PcbDoc) | Main board PCB: board outline, placement, routing, stack-up, and design rules. |
+| [OmniCore_SDR.IntLib](OmniCore_SDR.IntLib) | Integrated component library with the symbols, footprints, and models used by the project. |
 
-### 原理图
+### Schematics
 
-| 文件 | 内容与用途 |
+| File | Contents and purpose |
 | --- | --- |
-| [AD9361.SchDoc](AD9361.SchDoc) | AD9361 主电路，包含数字接口、控制信号与供电去耦等连接。 |
-| [AD9361_RF.SchDoc](AD9361_RF.SchDoc) | 射频收发接口、SMA 接口、匹配与巴伦网络。 |
-| [PL_IO.SchDoc](PL_IO.SchDoc) | ZYNQ PL 侧 I/O 与高速数据连接，以及按键、RGB、风扇控制和 PPS 等信号。 |
-| [PS_IO.SchDoc](PS_IO.SchDoc) | ZYNQ PS 侧 I/O、启动配置、QSPI 及系统控制相关电路。 |
-| [DDR3.SchDoc](DDR3.SchDoc) | 两颗 DDR3L 的地址、数据、时钟与控制连接，以及 TPS51200 终端电源和去耦。 |
-| [LAN_SD.SchDoc](LAN_SD.SchDoc) | RTL8211FD 千兆以太网、RJ45、MicroSD 与 QSPI Flash 电路。 |
-| [JTAG.SchDoc](JTAG.SchDoc) | FT2232H USB 调试电路、JTAG / UART 连接及配套 EEPROM。 |
-| [CH32H417_USB3.SchDoc](CH32H417_USB3.SchDoc) | CH32H417、UHSIF 总线、USB 3.0 Type-C 接口、HD3SS3220 与保护电路。 |
-| [Clock.SchDoc](Clock.SchDoc) | 板载 40 MHz 参考、外部 10 MHz 输入、ADF4002 锁相与晶振调谐，以及 PPS、外部 RX / TX LO 连接。 |
-| [Sys_Power.SchDoc](Sys_Power.SchDoc) | USB 电源汇流、系统降压与射频低噪声电源。 |
-| [ZYNQ_Power.SchDoc](ZYNQ_Power.SchDoc) | ZYNQ 各电源域、I/O Bank 供电与去耦。 |
+| [AD9361.SchDoc](AD9361.SchDoc) | AD9361 main circuit: digital interface, control signals, and supply decoupling. |
+| [AD9361_RF.SchDoc](AD9361_RF.SchDoc) | RF transmit/receive ports, SMA connectors, matching, and balun networks. |
+| [PL_IO.SchDoc](PL_IO.SchDoc) | Zynq PL I/O and high-speed data connections, plus the button, RGB LED, fan control, and PPS signals. |
+| [PS_IO.SchDoc](PS_IO.SchDoc) | Zynq PS I/O, boot configuration, QSPI, and system control. |
+| [DDR3.SchDoc](DDR3.SchDoc) | Address, data, clock, and control for both DDR3L parts, with TPS51200 termination supply and decoupling. |
+| [LAN_SD.SchDoc](LAN_SD.SchDoc) | RTL8211FD Gigabit Ethernet, RJ45, microSD, and QSPI flash. |
+| [JTAG.SchDoc](JTAG.SchDoc) | FT2232H USB debug circuit, JTAG / UART connections, and its EEPROM. |
+| [CH32H417_USB3.SchDoc](CH32H417_USB3.SchDoc) | CH32H417, UHSIF bus, USB 3.0 Type-C port, HD3SS3220, and protection. |
+| [Clock.SchDoc](Clock.SchDoc) | 40 MHz on-board reference, external 10 MHz input, ADF4002 PLL and oscillator tuning, plus PPS and external RX / TX LO connections. |
+| [Sys_Power.SchDoc](Sys_Power.SchDoc) | USB power combining, system buck converters, and low-noise RF supplies. |
+| [ZYNQ_Power.SchDoc](ZYNQ_Power.SchDoc) | Zynq power domains, I/O bank supplies, and decoupling. |
 
-### 仓库说明文件
+### Repository files
 
-| 文件 | 内容与用途 |
+| File | Contents and purpose |
 | --- | --- |
-| [README.md](README.md) | 硬件概览、工程文件索引、PCB 工艺和外壳模型说明。 |
-| [LICENSE](LICENSE) | 硬件设计的 CERN-OHL-S-2.0 许可证全文。 |
-| [.gitignore](.gitignore) | 排除 Altium 预览、历史记录、日志、工程输出及自动生成的工程结构文件。 |
+| [README.md](README.md) | Hardware overview, project file index, PCB fabrication, and enclosure notes (this file). |
+| [README.zh-CN.md](README.zh-CN.md) | Simplified Chinese version of this README. |
+| [LICENSE](LICENSE) | Full text of the CERN-OHL-S-2.0 license for the hardware design. |
+| [.gitignore](.gitignore) | Excludes Altium previews, history, logs, project outputs, and generated project-structure files. |
 
-仓库以设计源文件为主，未单独提供已导出的 Gerber、钻孔、BOM 和贴片坐标文件；生产资料需从对应版本的工程导出。`History/`、`__Previews/`、`Project Logs for */`、`Project Outputs for */` 属于本地生成内容，不作为仓库交付文件。
+The repository holds design sources only; exported Gerber, drill, BOM, and pick-and-place files are not included. Export manufacturing data from the project at the version you build. `History/`, `__Previews/`, `Project Logs for */`, and `Project Outputs for */` are generated locally and are not part of the repository.
 
 <a id="pcb"></a>
 
-## PCB 工艺
+## PCB fabrication
 
-以下参数依据项目的硬件生产说明整理，生产时应以所选版本的 PCB 工程及导出文件为准。
+These parameters come from the project's manufacturing notes. When ordering, go by the PCB project and exported files of the version you build.
 
-| 项目 | 参数 |
+| Item | Value |
 | --- | --- |
-| 层数 | 8 层 |
-| 板材 | FR4 |
-| 成品板厚 | 1.6 mm |
-| 铜厚 | 外层 1 oz，内层 0.5 oz |
-| 表面处理 | 沉金 |
-| 最小线宽 / 线距 | 4 mil / 4 mil |
-| 过孔孔径 / 焊盘直径 | 8 mil / 16 mil，约 0.203 mm / 0.406 mm |
-| 层叠方案 | 嘉立创 1080A / 华秋 1080 |
+| Layers | 8 |
+| Material | FR4 |
+| Finished thickness | 1.6 mm |
+| Copper weight | 1 oz outer, 0.5 oz inner |
+| Surface finish | ENIG |
+| Minimum trace / space | 4 mil / 4 mil |
+| Via drill / pad diameter | 8 mil / 16 mil, about 0.203 mm / 0.406 mm |
+| Stack-up | JLCPCB 1080A / Huaqiu 1080 |
 
-板上包含 BGA、QFN 和 0402 器件。射频走线、USB 3.0 差分线、AD9361 LVDS 与 DDR3 走线均与层叠和阻抗设计相关；转换到其他 EDA 格式或更换层叠时，需要同步核对封装、规则与走线参数。
+The board has BGA, QFN, and 0402 parts. RF traces, USB 3.0 differential pairs, AD9361 LVDS, and DDR3 routing all depend on the stack-up and impedance design; if you convert to another EDA format or change the stack-up, re-check footprints, rules, and trace parameters.
 
 <a id="enclosure"></a>
 
-## 3D 模型与外壳文件
+## 3D models and enclosure files
 
-[3D Model](3D%20Model/) 目录提供 **FDM** 与 **CNC** 两套结构文件，每套均包含上壳、下壳、按键和按键支架。按制作方式选择同一目录下的配套零件。
+The [3D Model](3D%20Model/) folder holds two sets of enclosure files, **FDM** and **CNC**. Each set has an upper shell, lower shell, button, and button carrier. Use the matching parts from the folder for your build method.
 
-| 格式 | 用途 |
+| Format | Use |
 | --- | --- |
-| `.step` | 三维 CAD 交换模型，便于结构查看、装配检查、尺寸调整和加工沟通。 |
-| `.stl` | 三角网格模型，便于切片打印和三维预览。 |
-| `.pdf` | 二维图纸，便于查看与沟通标注信息。 |
-| `.dxf` | 二维轮廓或刻字图形，供对应加工环节使用。 |
+| `.step` | 3D CAD exchange model for inspection, fit checks, dimension changes, and talking to a machine shop. |
+| `.stl` | Triangle mesh for slicing, 3D printing, and preview. |
+| `.pdf` | 2D drawing with annotated dimensions. |
+| `.dxf` | 2D outline or engraving artwork for the matching machining step. |
 
-仓库中的 STEP 与 DXF 均采用毫米单位；STL 导入切片或 CAD 软件时也应按毫米处理。
+All STEP and DXF files use millimeters; import STL files into slicers or CAD as millimeters too.
 
-### FDM：3D 打印外壳
+### FDM: 3D-printed enclosure
 
-目录：[3D Model/FDM](3D%20Model/FDM/)。每个零件同时提供 STEP 与 STL 文件。
+Folder: [3D Model/FDM](3D%20Model/FDM/). Every part comes as both STEP and STL.
 
-| 文件 | 零件与用途 |
+| File | Part and purpose |
 | --- | --- |
-| [FDM_Upper.step](3D%20Model/FDM/FDM_Upper.step) / [FDM_Upper.stl](3D%20Model/FDM/FDM_Upper.stl) | 打印版上壳，与下壳组成外壳主体。 |
-| [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | 打印版下壳，用于容纳与固定 PCB。 |
-| [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | 外壳按键件，将外部按压传递至 PCB 按键。 |
-| [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | 按键支架，用于按键件的安装与定位。 |
+| [FDM_Upper.step](3D%20Model/FDM/FDM_Upper.step) / [FDM_Upper.stl](3D%20Model/FDM/FDM_Upper.stl) | Printed upper shell; forms the enclosure with the lower shell. |
+| [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | Printed lower shell; holds and secures the PCB. |
+| [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | Button cap; transfers presses to the PCB button. |
+| [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | Button carrier; mounts and locates the button cap. |
 
-### CNC：机加工外壳与图纸
+### CNC: machined enclosure and drawings
 
-目录：[3D Model/CNC](3D%20Model/CNC/)。除三维模型外，还包含上壳 PDF 图纸与 DXF 图形文件。
+Folder: [3D Model/CNC](3D%20Model/CNC/). Besides the 3D models, it has a PDF drawing and DXF artwork for the upper shell.
 
-| 文件 | 零件与用途 |
+| File | Part and purpose |
 | --- | --- |
-| [CNC_Upper.step](3D%20Model/CNC/CNC_Upper.step) / [CNC_Upper.stl](3D%20Model/CNC/CNC_Upper.stl) | CNC 版上壳的 CAD 与网格模型。 |
-| [CNC_Lower.step](3D%20Model/CNC/CNC_Lower.step) / [CNC_Lower.stl](3D%20Model/CNC/CNC_Lower.stl) | CNC 版下壳的 CAD 与网格模型。 |
-| [CNC_Button.step](3D%20Model/CNC/CNC_Button.step) / [CNC_Button.stl](3D%20Model/CNC/CNC_Button.stl) | CNC 版配套按键件。 |
-| [CNC_Button_Carrier.step](3D%20Model/CNC/CNC_Button_Carrier.step) / [CNC_Button_Carrier.stl](3D%20Model/CNC/CNC_Button_Carrier.stl) | CNC 版配套按键支架。 |
-| [CNC_Upper.pdf](3D%20Model/CNC/CNC_Upper.pdf) | CNC 上壳的二维图纸。 |
-| [CNC_Upper_Laser_Drawing.dxf](3D%20Model/CNC/CNC_Upper_Laser_Drawing.dxf) | 上壳激光雕刻配套图，包含参考轮廓、尺寸、注释及雕刻图层。 |
-| [02_ENGRAVE_ONLY_mm.dxf](3D%20Model/CNC/02_ENGRAVE_ONLY_mm.dxf) | 仅包含 `ENGRAVE` 图层的雕刻轮廓文件，便于交付激光雕刻加工。 |
+| [CNC_Upper.step](3D%20Model/CNC/CNC_Upper.step) / [CNC_Upper.stl](3D%20Model/CNC/CNC_Upper.stl) | CAD and mesh models of the CNC upper shell. |
+| [CNC_Lower.step](3D%20Model/CNC/CNC_Lower.step) / [CNC_Lower.stl](3D%20Model/CNC/CNC_Lower.stl) | CAD and mesh models of the CNC lower shell. |
+| [CNC_Button.step](3D%20Model/CNC/CNC_Button.step) / [CNC_Button.stl](3D%20Model/CNC/CNC_Button.stl) | Button cap for the CNC version. |
+| [CNC_Button_Carrier.step](3D%20Model/CNC/CNC_Button_Carrier.step) / [CNC_Button_Carrier.stl](3D%20Model/CNC/CNC_Button_Carrier.stl) | Button carrier for the CNC version. |
+| [CNC_Upper.pdf](3D%20Model/CNC/CNC_Upper.pdf) | 2D drawing of the CNC upper shell. |
+| [CNC_Upper_Laser_Drawing.dxf](3D%20Model/CNC/CNC_Upper_Laser_Drawing.dxf) | Laser-engraving drawing for the upper shell, with reference outline, dimensions, annotations, and the engraving layer. |
+| [02_ENGRAVE_ONLY_mm.dxf](3D%20Model/CNC/02_ENGRAVE_ONLY_mm.dxf) | Engraving outline with only the `ENGRAVE` layer, ready to send for laser engraving. |
 
-STEP / STL 是几何模型，实际材料、表面处理、公差与加工工艺需结合图纸和装配要求确定。DXF 刻字文件应与对应版本上壳配套使用。
+STEP / STL files describe geometry only; material, finish, tolerances, and process come from the drawings and assembly requirements. Use the DXF engraving files with the matching version of the upper shell.
 
-完整 DXF 中的 `REFERENCE`、`DIMENSIONS`、`ANNOTATION` 图层用于定位和说明；雕刻加工使用 `ENGRAVE` 图层或单独的纯雕刻文件。
+In the full DXF, the `REFERENCE`, `DIMENSIONS`, and `ANNOTATION` layers are for positioning and notes; engraving uses the `ENGRAVE` layer or the engraving-only file.
 
-### 外壳结构与配件
+### Enclosure assembly and hardware
 
 <p align="center">
-  <img src="docs/images/enclosure-exploded.webp" alt="OmniCore SDR 外壳装配爆炸图" width="720" />
+  <img src="docs/images/enclosure-exploded.webp" alt="Exploded view of the OmniCore SDR enclosure" width="720" />
 </p>
 
-原项目的打印外壳采用螺丝与热熔螺母固定，预留风扇和 LED 导光柱位置。示例使用 **20 × 20 × 6 mm** 风扇，接口为 **1.25 mm 间距、3 Pin**。风扇控制能力取决于风扇型号及接线。
+The original printed enclosure is held together with screws and heat-set inserts, with space for a fan and LED light pipes. The example uses a **20 × 20 × 6 mm** fan with a **1.25 mm pitch, 3-pin** connector. Fan control depends on the fan model and wiring.
 
-以下为原打印外壳装配示例的配件清单，CNC 版本及后续结构修改应以对应模型为准。
+The parts list below is for the original printed enclosure example; for the CNC version or later changes, go by the matching models.
 
-| 配件 | 安装位置 / 用途 | 规格 | 数量 |
+| Part | Location / purpose | Spec | Qty |
 | --- | --- | --- | ---: |
-| 螺丝 | 主壳及 PCB 固定 | M3 × 10 | 4 颗 |
-| 螺丝 | 按键支架固定 | M2 × 5 | 2 颗 |
-| 螺丝 | 风扇固定 | M2 × 10 | 3 颗 |
-| 热熔螺母 | 主壳固定 | RX-M3S × 4.0 | 4 颗 |
-| 热熔螺母 | 按键支架固定 | RX-M2 × 4 | 2 颗 |
-| 六角螺母 | 风扇固定 | M2 × 0.25 | 3 颗 |
-| 导光柱 | 按键指示灯 | Ø2.0 × 17.1 mm | 3 根 |
+| Screw | Main shell and PCB | M3 × 10 | 4 |
+| Screw | Button carrier | M2 × 5 | 2 |
+| Screw | Fan | M2 × 10 | 3 |
+| Heat-set insert | Main shell | RX-M3S × 4.0 | 4 |
+| Heat-set insert | Button carrier | RX-M2 × 4 | 2 |
+| Hex nut | Fan | M2 × 0.25 | 3 |
+| Light pipe | Button indicator LEDs | Ø2.0 × 17.1 mm | 3 |
 
-按键件长度需与实际装配的 PCB 按键高度相匹配。展示照片及爆炸图来自项目原文，可能与仓库当前版本的 LED 数量、射频布局和外壳细节不同，尺寸与装配关系以当前设计文件为准。
+The button cap length must match the height of the button fitted on the PCB. The photos and exploded view come from the original project and may differ from the current version in LED count, RF layout, and enclosure details; the current design files are authoritative for dimensions and fit.
 
 <p align="center">
-  <img src="docs/images/enclosure-assembled.webp" alt="OmniCore SDR 外壳装配实物" width="720" />
+  <img src="docs/images/enclosure-assembled.webp" alt="Assembled OmniCore SDR enclosure" width="720" />
 </p>
 
 <a id="related-projects"></a>
 
-## 配套仓库
+## Related repositories
 
-| 仓库 | 内容 |
+| Repository | Contents |
 | --- | --- |
-| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | 本仓库：原理图、PCB、元件库及外壳结构文件。 |
-| [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | ZYNQ FPGA 工程、PS 裸机程序、启动工程及 CH32H417 桥接固件。 |
-| [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | Windows / Linux 上位机、命令行工具与 C/C++ SDK。 |
-| [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | 板端 Linux、libiio 服务与镜像构建工具。 |
-| [OmniCore-SDR-OnAir](https://github.com/Liren66/OmniCore-SDR-OnAir) | 适配 OmniCore SDR 的 OnAir 上位机分支。 |
+| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | This repository: schematics, PCB, component library, and enclosure files. |
+| [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | Zynq FPGA project, PS bare-metal program, boot project, and CH32H417 bridge firmware. |
+| [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | Windows / Linux host software, command-line tool, and C/C++ SDK. |
+| [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | Board-side Linux, libiio service, and image build tools. |
+| [OmniCore-SDR-OnAir](https://github.com/Liren66/OmniCore-SDR-OnAir) | OnAir host software fork adapted for OmniCore SDR. |
 
 <a id="license"></a>
 
-## 开源协议
+## License
 
-本项目硬件设计采用 **CERN-OHL-S-2.0**（CERN 开放硬件许可证 2.0，强互惠版本）开源。复制、修改、制作和分发相关设计或产品时，请遵守该协议的要求。
+The hardware design is released under **CERN-OHL-S-2.0** (CERN Open Hardware Licence Version 2, strongly reciprocal). Follow its terms when you copy, modify, manufacture, or distribute the design or products based on it.
 
-协议全文：[LICENSE](LICENSE)；标准文本来源：[SPDX · CERN-OHL-S-2.0](https://spdx.org/licenses/CERN-OHL-S-2.0.html)。软件、固件及第三方组件以各自仓库中的许可证和版权声明为准。
+Full text: [LICENSE](LICENSE); reference text: [SPDX · CERN-OHL-S-2.0](https://spdx.org/licenses/CERN-OHL-S-2.0.html). Software, firmware, and third-party components are covered by the licenses and copyright notices in their own repositories.
