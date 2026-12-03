@@ -18,7 +18,7 @@ This repository holds the hardware design sources and the enclosure files: the A
 - [Hardware architecture](#hardware-architecture)
 - [Project and schematic files](#design-files)
 - [PCB fabrication](#pcb)
-- [3D models and enclosure files](#enclosure)
+- [Hardware photos](#hardware-photos)
 - [Related repositories](#related-projects)
 - [License](#license)
 
@@ -160,74 +160,16 @@ These parameters come from the project's manufacturing notes. When ordering, go 
 
 The board has BGA, QFN, and 0402 parts. RF traces, USB 3.0 differential pairs, AD9361 LVDS, and DDR3 routing all depend on the stack-up and impedance design; if you convert to another EDA format or change the stack-up, re-check footprints, rules, and trace parameters.
 
-<a id="enclosure"></a>
+<a id="hardware-photos"></a>
 
-## 3D models and enclosure files
-
-The [3D Model](3D%20Model/) folder holds two sets of enclosure files, **FDM** and **CNC**. Each set has an upper shell, lower shell, button, and button carrier. Use the matching parts from the folder for your build method.
-
-| Format | Use |
-| --- | --- |
-| `.step` | 3D CAD exchange model for inspection, fit checks, dimension changes, and talking to a machine shop. |
-| `.stl` | Triangle mesh for slicing, 3D printing, and preview. |
-| `.pdf` | 2D drawing with annotated dimensions. |
-| `.dxf` | 2D outline or engraving artwork for the matching machining step. |
-
-All STEP and DXF files use millimeters; import STL files into slicers or CAD as millimeters too.
-
-### FDM: 3D-printed enclosure
-
-Folder: [3D Model/FDM](3D%20Model/FDM/). Every part comes as both STEP and STL.
-
-| File | Part and purpose |
-| --- | --- |
-| [FDM_Upper.step](3D%20Model/FDM/FDM_Upper.step) / [FDM_Upper.stl](3D%20Model/FDM/FDM_Upper.stl) | Printed upper shell; forms the enclosure with the lower shell. |
-| [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | Printed lower shell; holds and secures the PCB. |
-| [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | Button cap; transfers presses to the PCB button. |
-| [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | Button carrier; mounts and locates the button cap. |
-
-### CNC: machined enclosure and drawings
-
-Folder: [3D Model/CNC](3D%20Model/CNC/). Besides the 3D models, it has a PDF drawing and DXF artwork for the upper shell.
-
-| File | Part and purpose |
-| --- | --- |
-| [CNC_Upper.step](3D%20Model/CNC/CNC_Upper.step) / [CNC_Upper.stl](3D%20Model/CNC/CNC_Upper.stl) | CAD and mesh models of the CNC upper shell. |
-| [CNC_Lower.step](3D%20Model/CNC/CNC_Lower.step) / [CNC_Lower.stl](3D%20Model/CNC/CNC_Lower.stl) | CAD and mesh models of the CNC lower shell. |
-| [CNC_Button.step](3D%20Model/CNC/CNC_Button.step) / [CNC_Button.stl](3D%20Model/CNC/CNC_Button.stl) | Button cap for the CNC version. |
-| [CNC_Button_Carrier.step](3D%20Model/CNC/CNC_Button_Carrier.step) / [CNC_Button_Carrier.stl](3D%20Model/CNC/CNC_Button_Carrier.stl) | Button carrier for the CNC version. |
-| [CNC_Upper.pdf](3D%20Model/CNC/CNC_Upper.pdf) | 2D drawing of the CNC upper shell. |
-| [CNC_Upper_Laser_Drawing.dxf](3D%20Model/CNC/CNC_Upper_Laser_Drawing.dxf) | Laser-engraving drawing for the upper shell, with reference outline, dimensions, annotations, and the engraving layer. |
-| [02_ENGRAVE_ONLY_mm.dxf](3D%20Model/CNC/02_ENGRAVE_ONLY_mm.dxf) | Engraving outline with only the `ENGRAVE` layer, ready to send for laser engraving. |
-
-STEP / STL files describe geometry only; material, finish, tolerances, and process come from the drawings and assembly requirements. Use the DXF engraving files with the matching version of the upper shell.
-
-In the full DXF, the `REFERENCE`, `DIMENSIONS`, and `ANNOTATION` layers are for positioning and notes; engraving uses the `ENGRAVE` layer or the engraving-only file.
-
-### Enclosure assembly and hardware
+## Hardware photos
 
 <p align="center">
-  <img src="docs/images/enclosure-exploded.webp" alt="Exploded view of the OmniCore SDR enclosure" width="720" />
+  <img src="docs/images/board-photo-angled.jpg" alt="OmniCore SDR Rev2.8-β assembled hardware photo (angled view)" width="800" />
 </p>
 
-The original printed enclosure is held together with screws and heat-set inserts, with space for a fan and LED light pipes. The example uses a **20 × 20 × 6 mm** fan with a **1.25 mm pitch, 3-pin** connector. Fan control depends on the fan model and wiring.
-
-The parts list below is for the original printed enclosure example; for the CNC version or later changes, go by the matching models.
-
-| Part | Location / purpose | Spec | Qty |
-| --- | --- | --- | ---: |
-| Screw | Main shell and PCB | M3 × 10 | 4 |
-| Screw | Button carrier | M2 × 5 | 2 |
-| Screw | Fan | M2 × 10 | 3 |
-| Heat-set insert | Main shell | RX-M3S × 4.0 | 4 |
-| Heat-set insert | Button carrier | RX-M2 × 4 | 2 |
-| Hex nut | Fan | M2 × 0.25 | 3 |
-| Light pipe | Button indicator LEDs | Ø2.0 × 17.1 mm | 3 |
-
-The button cap length must match the height of the button fitted on the PCB. The photos and exploded view come from the original project and may differ from the current version in LED count, RF layout, and enclosure details; the current design files are authoritative for dimensions and fit.
-
 <p align="center">
-  <img src="docs/images/enclosure-assembled.webp" alt="Assembled OmniCore SDR enclosure" width="720" />
+  <img src="docs/images/board-photo-top.jpg" alt="OmniCore SDR Rev2.8-β assembled hardware photo (top view; RF connectors on the right: TX1, RX1, RX2, TX2)" width="800" />
 </p>
 
 <a id="related-projects"></a>
@@ -236,11 +178,14 @@ The button cap length must match the height of the button fitted on the PCB. The
 
 | Repository | Contents |
 | --- | --- |
-| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | This repository: schematics, PCB, component library, and enclosure files. |
-| [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | Zynq FPGA project, PS bare-metal program, boot project, and CH32H417 bridge firmware. |
-| [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | Windows / Linux host software, command-line tool, and C/C++ SDK. |
-| [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | Board-side Linux, libiio service, and image build tools. |
-| [OmniCore-SDR-OnAir](https://github.com/Liren66/OmniCore-SDR-OnAir) | OnAir host software fork adapted for OmniCore SDR. |
+| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | This repository: Altium Designer project, schematics, PCB, component library, and FDM / CNC enclosure files. |
+| [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | Zynq-7020 / AD9361 FPGA and no-OS firmware, CH32H417 USB 3.0 bridge firmware, and FT2232 JTAG EEPROM tool. |
+| [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | Cross-platform (Windows / Linux / macOS) host runtime library, `och` CLI, C/C++ SDK, SoapySDR plugin, and MATLAB / Simulink toolbox. |
+| [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | Board-side Linux image: the SDK command firmware in user space (USB 3.0 / OCH unchanged) plus libiio over Ethernet. |
+| [OmniCore-SDR-GNURadio](https://github.com/Liren66/OmniCore-SDR-GNURadio) | Pure-Python GNU Radio 3.9/3.10 USB source and sink blocks (`omnicore-gr`) via OmniCore Host for Windows, Linux, and macOS. |
+| [OmniCore-SDR-SDRPlusPlus](https://github.com/Liren66/OmniCore-SDR-SDRPlusPlus) | SDR++ fork with a native OmniCore SDR (AD9361) source through OmniCore Host for Windows, Linux, macOS, and Android. |
+| [OmniCore-SDR-OnAir](https://github.com/Liren66/OmniCore-SDR-OnAir) | OnAir fork with native RX, TX, full duplex, and RSSI through OmniCore Host. |
+| [cuRF-stream](https://github.com/oy159/cuRF-stream) | Real-time wideband spectrum occupancy and signal recognition on a laptop GPU, fed by OmniCore SDR. |
 
 <a id="license"></a>
 

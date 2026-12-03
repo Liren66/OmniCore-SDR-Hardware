@@ -18,7 +18,7 @@ OmniCore SDR 是一款基于 **AD9361 + Zynq-7020 + CH32H417** 的软件无线�
 - [硬件架构](#hardware-architecture)
 - [工程与原理图文件](#design-files)
 - [PCB 工艺](#pcb)
-- [3D 模型与外壳文件](#enclosure)
+- [硬件实拍](#hardware-photos)
 - [配套仓库](#related-projects)
 - [开源协议](#license)
 
@@ -159,74 +159,16 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 
 板上包含 BGA、QFN 和 0402 器件。射频走线、USB 3.0 差分线、AD9361 LVDS 与 DDR3 走线均与层叠和阻抗设计相关；转换到其他 EDA 格式或更换层叠时，需要同步核对封装、规则与走线参数。
 
-<a id="enclosure"></a>
+<a id="hardware-photos"></a>
 
-## 3D 模型与外壳文件
-
-[3D Model](3D%20Model/) 目录提供 **FDM** 与 **CNC** 两套结构文件，每套均包含上壳、下壳、按键和按键支架。按制作方式选择同一目录下的配套零件。
-
-| 格式 | 用途 |
-| --- | --- |
-| `.step` | 三维 CAD 交换模型，便于结构查看、装配检查、尺寸调整和加工沟通。 |
-| `.stl` | 三角网格模型，便于切片打印和三维预览。 |
-| `.pdf` | 二维图纸，便于查看与沟通标注信息。 |
-| `.dxf` | 二维轮廓或刻字图形，供对应加工环节使用。 |
-
-仓库中的 STEP 与 DXF 均采用毫米单位；STL 导入切片或 CAD 软件时也应按毫米处理。
-
-### FDM：3D 打印外壳
-
-目录：[3D Model/FDM](3D%20Model/FDM/)。每个零件同时提供 STEP 与 STL 文件。
-
-| 文件 | 零件与用途 |
-| --- | --- |
-| [FDM_Upper.step](3D%20Model/FDM/FDM_Upper.step) / [FDM_Upper.stl](3D%20Model/FDM/FDM_Upper.stl) | 打印版上壳，与下壳组成外壳主体。 |
-| [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | 打印版下壳，用于容纳与固定 PCB。 |
-| [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | 外壳按键件，将外部按压传递至 PCB 按键。 |
-| [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | 按键支架，用于按键件的安装与定位。 |
-
-### CNC：机加工外壳与图纸
-
-目录：[3D Model/CNC](3D%20Model/CNC/)。除三维模型外，还包含上壳 PDF 图纸与 DXF 图形文件。
-
-| 文件 | 零件与用途 |
-| --- | --- |
-| [CNC_Upper.step](3D%20Model/CNC/CNC_Upper.step) / [CNC_Upper.stl](3D%20Model/CNC/CNC_Upper.stl) | CNC 版上壳的 CAD 与网格模型。 |
-| [CNC_Lower.step](3D%20Model/CNC/CNC_Lower.step) / [CNC_Lower.stl](3D%20Model/CNC/CNC_Lower.stl) | CNC 版下壳的 CAD 与网格模型。 |
-| [CNC_Button.step](3D%20Model/CNC/CNC_Button.step) / [CNC_Button.stl](3D%20Model/CNC/CNC_Button.stl) | CNC 版配套按键件。 |
-| [CNC_Button_Carrier.step](3D%20Model/CNC/CNC_Button_Carrier.step) / [CNC_Button_Carrier.stl](3D%20Model/CNC/CNC_Button_Carrier.stl) | CNC 版配套按键支架。 |
-| [CNC_Upper.pdf](3D%20Model/CNC/CNC_Upper.pdf) | CNC 上壳的二维图纸。 |
-| [CNC_Upper_Laser_Drawing.dxf](3D%20Model/CNC/CNC_Upper_Laser_Drawing.dxf) | 上壳激光雕刻配套图，包含参考轮廓、尺寸、注释及雕刻图层。 |
-| [02_ENGRAVE_ONLY_mm.dxf](3D%20Model/CNC/02_ENGRAVE_ONLY_mm.dxf) | 仅包含 `ENGRAVE` 图层的雕刻轮廓文件，便于交付激光雕刻加工。 |
-
-STEP / STL 是几何模型，实际材料、表面处理、公差与加工工艺需结合图纸和装配要求确定。DXF 刻字文件应与对应版本上壳配套使用。
-
-完整 DXF 中的 `REFERENCE`、`DIMENSIONS`、`ANNOTATION` 图层用于定位和说明；雕刻加工使用 `ENGRAVE` 图层或单独的纯雕刻文件。
-
-### 外壳结构与配件
+## 硬件实拍
 
 <p align="center">
-  <img src="docs/images/enclosure-exploded.webp" alt="OmniCore SDR 外壳装配爆炸图" width="720" />
+  <img src="docs/images/board-photo-angled.jpg" alt="OmniCore SDR Rev2.8-β 硬件实拍（斜视图）" width="800" />
 </p>
 
-原项目的打印外壳采用螺丝与热熔螺母固定，预留风扇和 LED 导光柱位置。示例使用 **20 × 20 × 6 mm** 风扇，接口为 **1.25 mm 间距、3 Pin**。风扇控制能力取决于风扇型号及接线。
-
-以下为原打印外壳装配示例的配件清单，CNC 版本及后续结构修改应以对应模型为准。
-
-| 配件 | 安装位置 / 用途 | 规格 | 数量 |
-| --- | --- | --- | ---: |
-| 螺丝 | 主壳及 PCB 固定 | M3 × 10 | 4 颗 |
-| 螺丝 | 按键支架固定 | M2 × 5 | 2 颗 |
-| 螺丝 | 风扇固定 | M2 × 10 | 3 颗 |
-| 热熔螺母 | 主壳固定 | RX-M3S × 4.0 | 4 颗 |
-| 热熔螺母 | 按键支架固定 | RX-M2 × 4 | 2 颗 |
-| 六角螺母 | 风扇固定 | M2 × 0.25 | 3 颗 |
-| 导光柱 | 按键指示灯 | Ø2.0 × 17.1 mm | 3 根 |
-
-按键件长度需与实际装配的 PCB 按键高度相匹配。展示照片及爆炸图来自项目原文，可能与仓库当前版本的 LED 数量、射频布局和外壳细节不同，尺寸与装配关系以当前设计文件为准。
-
 <p align="center">
-  <img src="docs/images/enclosure-assembled.webp" alt="OmniCore SDR 外壳装配实物" width="720" />
+  <img src="docs/images/board-photo-top.jpg" alt="OmniCore SDR Rev2.8-β 主板俯视实拍（右侧射频接口从上到下依次为 TX1、RX1、RX2、TX2）" width="800" />
 </p>
 
 <a id="related-projects"></a>
@@ -235,11 +177,14 @@ STEP / STL 是几何模型，实际材料、表面处理、公差与加工工艺
 
 | 仓库 | 内容 |
 | --- | --- |
-| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | 本仓库：原理图、PCB、元件库及外壳结构文件。 |
-| [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | ZYNQ FPGA 工程、PS 裸机程序、启动工程及 CH32H417 桥接固件。 |
-| [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | Windows / Linux 上位机、命令行工具与 C/C++ SDK。 |
-| [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | 板端 Linux、libiio 服务与镜像构建工具。 |
-| [OmniCore-SDR-OnAir](https://github.com/Liren66/OmniCore-SDR-OnAir) | 适配 OmniCore SDR 的 OnAir 上位机分支。 |
+| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | 本仓库：Altium Designer 工程、原理图、PCB、集成元件库及 FDM / CNC 外壳结构文件。 |
+| [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | Zynq-7020 / AD9361 FPGA 与 no-OS 固件、CH32H417 USB 3.0 桥接固件、FT2232 JTAG EEPROM 工具。 |
+| [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | 跨平台（Windows / Linux / macOS）主机端运行库、`och` 命令行工具、C/C++ SDK、SoapySDR 插件与 MATLAB / Simulink 工具箱。 |
+| [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | 板端 Linux 镜像：SDK 命令固件运行在用户态（USB 3.0 / OCH 用法不变），另有以太网 libiio 通路。 |
+| [OmniCore-SDR-GNURadio](https://github.com/Liren66/OmniCore-SDR-GNURadio) | 基于 OmniCore Host 的纯 Python GNU Radio 3.9/3.10 USB 收发插件（`omnicore-gr`），支持 Windows、Linux 与 macOS。 |
+| [OmniCore-SDR-SDRPlusPlus](https://github.com/Liren66/OmniCore-SDR-SDRPlusPlus) | SDR++ 的 fork，通过 OmniCore Host 原生支持 OmniCore SDR（AD9361）接收源，支持 Windows、Linux、macOS 与 Android。 |
+| [OmniCore-SDR-OnAir](https://github.com/Liren66/OmniCore-SDR-OnAir) | OnAir 的 fork，通过 OmniCore Host 原生支持 RX、TX、全双工与 RSSI。 |
+| [cuRF-stream](https://github.com/oy159/cuRF-stream) | 以 OmniCore SDR 为前端，在笔记本 GPU 上实时显示宽带频谱占用与信号识别。 |
 
 <a id="license"></a>
 
