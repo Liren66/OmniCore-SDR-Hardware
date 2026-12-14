@@ -19,7 +19,6 @@ This repository holds the hardware design sources and the enclosure files: the A
 - [Project and schematic files](#design-files)
 - [PCB fabrication](#pcb)
 - [Enclosures and 3D models](#enclosures)
-- [Hardware photos](#hardware-photos)
 - [Related repositories](#related-projects)
 - [License](#license)
 
@@ -55,7 +54,7 @@ OmniCore SDR is designed around high-speed IQ transfer, compatibility with the A
 ## Hardware architecture
 
 <p align="center">
-  <img src="docs/images/hardware-architecture.webp" alt="OmniCore SDR hardware architecture" width="960" />
+  <img src="docs/images/hardware-architecture-en.webp" alt="OmniCore SDR hardware architecture" width="960" />
 </p>
 
 ### RF and IQ data path
@@ -172,15 +171,7 @@ The [3D Model](3D%20Model/) directory provides three mechanical options: a **CNC
 Directory: [3D Model/CNC](3D%20Model/CNC/). The updated CNC enclosure is a two-piece anodized aluminum design (`124.2 × 74.2 × 22.1 mm` assembled) with integrated heatsink fins, a recessed fan bay, full I/O and SMA cutouts, and three-face laser marking.
 
 <p align="center">
-  <img src="docs/images/cnc-enclosure-render-ports.jpg" alt="OmniCore SDR CNC aluminum enclosure render (ports side angled view)" width="800" />
-</p>
-
-<p align="center">
   <img src="docs/images/cnc-enclosure-render-rf.jpg" alt="OmniCore SDR CNC aluminum enclosure render (RF SMA side angled view)" width="800" />
-</p>
-
-<p align="center">
-  <img src="docs/images/cnc-enclosure-render-top.jpg" alt="OmniCore SDR CNC aluminum enclosure render (top view)" width="800" />
 </p>
 
 | File | Contents and purpose |
@@ -198,7 +189,11 @@ Key fabrication notes (refer to the PDF drawing for full details):
 Directory: [3D Model/Acrylic](3D%20Model/Acrylic/). A lightweight `120 × 70 mm` top/bottom `3 mm` laser-cut acrylic sandwich with an RJ45 cutout and internal mounting slots for a `20 × 20 × 6.25 mm` 3-hole fan.
 
 <p align="center">
-  <img src="3D%20Model/Acrylic/Assembly_Guide.png" alt="OmniCore SDR dual-layer acrylic protective plate assembly guide" width="800" />
+  <img src="docs/images/board-photo-angled.jpg" alt="OmniCore SDR with dual-layer acrylic protective plates installed (angled view)" width="800" />
+</p>
+
+<p align="center">
+  <img src="docs/images/board-photo-top.jpg" alt="OmniCore SDR with dual-layer acrylic protective plates installed (top view; RF connectors on the right: TX1, RX1, RX2, TX2)" width="800" />
 </p>
 
 | File | Contents and purpose |
@@ -218,18 +213,6 @@ Directory: [3D Model/FDM](3D%20Model/FDM/). Provided in both STEP and STL format
 | [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | 3D-printed lower shell that holds and mounts the PCB. |
 | [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | External button cap. |
 | [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | Button carrier for positioning and mounting the button cap. |
-
-<a id="hardware-photos"></a>
-
-## Hardware photos
-
-<p align="center">
-  <img src="docs/images/board-photo-angled.jpg" alt="OmniCore SDR Rev2.8-β assembled hardware photo (angled view)" width="800" />
-</p>
-
-<p align="center">
-  <img src="docs/images/board-photo-top.jpg" alt="OmniCore SDR Rev2.8-β assembled hardware photo (top view; RF connectors on the right: TX1, RX1, RX2, TX2)" width="800" />
-</p>
 
 <a id="related-projects"></a>
 

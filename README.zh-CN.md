@@ -19,7 +19,6 @@ OmniCore SDR 是一款基于 **AD9361 + Zynq-7020 + CH32H417** 的软件无线�
 - [工程与原理图文件](#design-files)
 - [PCB 工艺](#pcb)
 - [3D 模型与外壳方案](#enclosures)
-- [硬件实拍](#hardware-photos)
 - [配套仓库](#related-projects)
 - [开源协议](#license)
 
@@ -171,15 +170,7 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 目录：[3D Model/CNC](3D%20Model/CNC/)。新版 CNC 外壳为铝合金上下盖分体结构（合盖外形尺寸 `124.2 × 74.2 × 22.1 mm`），上盖集成 7 条散热通槽与嵌入式风扇位，配合全功能接口开孔、阳极氧化与三面激光打标。
 
 <p align="center">
-  <img src="docs/images/cnc-enclosure-render-ports.jpg" alt="OmniCore SDR CNC 铝合金外壳渲染图（接口端斜视图）" width="800" />
-</p>
-
-<p align="center">
   <img src="docs/images/cnc-enclosure-render-rf.jpg" alt="OmniCore SDR CNC 铝合金外壳渲染图（射频接口端斜视图）" width="800" />
-</p>
-
-<p align="center">
-  <img src="docs/images/cnc-enclosure-render-top.jpg" alt="OmniCore SDR CNC 铝合金外壳渲染图（俯视图）" width="800" />
 </p>
 
 | 文件 | 内容与用途 |
@@ -197,7 +188,11 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 目录：[3D Model/Acrylic](3D%20Model/Acrylic/)。轻量化双层 `3 mm` 激光切割亚克力保护板方案（外形 `120 × 70 mm`），上板预留 RJ45 网口避让槽并支持 `20 × 20 × 6.25 mm` 三孔风扇内装。
 
 <p align="center">
-  <img src="3D%20Model/Acrylic/Assembly_Guide.png" alt="OmniCore SDR 双层亚克力保护板装配示意图" width="800" />
+  <img src="docs/images/board-photo-angled.jpg" alt="OmniCore SDR 双层亚克力保护板装机实拍（斜视图）" width="800" />
+</p>
+
+<p align="center">
+  <img src="docs/images/board-photo-top.jpg" alt="OmniCore SDR 双层亚克力保护板装机实拍（俯视图，右侧射频接口从上到下依次为 TX1、RX1、RX2、TX2）" width="800" />
 </p>
 
 | 文件 | 内容与用途 |
@@ -217,18 +212,6 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 | [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | 打印版下壳，用于容纳与固定 PCB。 |
 | [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | 外壳按键件，将外部按压传递至 PCB 按键。 |
 | [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | 按键支架，用于按键件的安装与定位。 |
-
-<a id="hardware-photos"></a>
-
-## 硬件实拍
-
-<p align="center">
-  <img src="docs/images/board-photo-angled.jpg" alt="OmniCore SDR Rev2.8-β 硬件实拍（斜视图）" width="800" />
-</p>
-
-<p align="center">
-  <img src="docs/images/board-photo-top.jpg" alt="OmniCore SDR Rev2.8-β 主板俯视实拍（右侧射频接口从上到下依次为 TX1、RX1、RX2、TX2）" width="800" />
-</p>
 
 <a id="related-projects"></a>
 
