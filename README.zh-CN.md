@@ -6,7 +6,7 @@
 
 OmniCore SDR 是一款基于 **AD9361 + Zynq-7020 + CH32H417** 的软件无线电收发平台，采用 8 层 PCB，集成双收双发射频链路、USB 3.0 高速通信、千兆以太网、外部参考时钟与独立 USB 调试接口。
 
-本仓库提供硬件设计源文件与外壳结构文件，包括 Altium Designer 工程、原理图、PCB、集成元件库，以及 FDM / CNC 两套外壳的 STEP、STL 和配套图纸。固件、板端 Linux 和上位机分别维护在配套仓库中。
+本仓库提供硬件设计源文件与外壳结构文件，包括 Altium Designer 工程、原理图、PCB、集成元件库，以及 **CNC 铝合金外壳**、**双层亚克力保护板**和 **FDM 3D 打印外壳**三套结构模型与配套加工图纸。固件、板端 Linux 和上位机分别维护在配套仓库中。
 
 <p align="center">
   <img src="docs/images/omnicore-sdr-overview.webp" alt="OmniCore SDR 项目展示" width="720" />
@@ -18,6 +18,7 @@ OmniCore SDR 是一款基于 **AD9361 + Zynq-7020 + CH32H417** 的软件无线�
 - [硬件架构](#hardware-architecture)
 - [工程与原理图文件](#design-files)
 - [PCB 工艺](#pcb)
+- [3D 模型与外壳方案](#enclosures)
 - [硬件实拍](#hardware-photos)
 - [配套仓库](#related-projects)
 - [开源协议](#license)
@@ -159,6 +160,64 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 
 板上包含 BGA、QFN 和 0402 器件。射频走线、USB 3.0 差分线、AD9361 LVDS 与 DDR3 走线均与层叠和阻抗设计相关；转换到其他 EDA 格式或更换层叠时，需要同步核对封装、规则与走线参数。
 
+<a id="enclosures"></a>
+
+## 3D 模型与外壳方案
+
+[3D Model](3D%20Model/) 目录提供 **CNC 铝合金外壳**、**双层亚克力保护板**和 **FDM 3D 打印外壳**三套结构方案。仓库中的 STEP 与 DXF 文件均采用毫米（mm）单位；STL 导入切片或 CAD 软件时也请按毫米处理。
+
+### CNC 铝合金外壳
+
+目录：[3D Model/CNC](3D%20Model/CNC/)。新版 CNC 外壳为铝合金上下盖分体结构（合盖外形尺寸 `124.2 × 74.2 × 22.1 mm`），上盖集成 7 条散热通槽与嵌入式风扇位，配合全功能接口开孔、阳极氧化与三面激光打标。
+
+<p align="center">
+  <img src="docs/images/cnc-enclosure-render-ports.jpg" alt="OmniCore SDR CNC 铝合金外壳渲染图（接口端斜视图）" width="800" />
+</p>
+
+<p align="center">
+  <img src="docs/images/cnc-enclosure-render-rf.jpg" alt="OmniCore SDR CNC 铝合金外壳渲染图（射频接口端斜视图）" width="800" />
+</p>
+
+<p align="center">
+  <img src="docs/images/cnc-enclosure-render-top.jpg" alt="OmniCore SDR CNC 铝合金外壳渲染图（俯视图）" width="800" />
+</p>
+
+| 文件 | 内容与用途 |
+| --- | --- |
+| [OmniCoreSDR-CNC外壳装配模型.step](3D%20Model/CNC/OmniCoreSDR-CNC%E5%A4%96%E5%A3%B3%E8%A3%85%E9%85%8D%E6%A8%A1%E5%9E%8B.step) | CNC 铝合金外壳上盖与下盖的完整三维装配 CAD 模型。 |
+| [OmniCoreSDR-CNC外壳制造说明.pdf](3D%20Model/CNC/OmniCoreSDR-CNC%E5%A4%96%E5%A3%B3%E5%88%B6%E9%80%A0%E8%AF%B4%E6%98%8E.pdf) | 4 页完整制造图纸：总装爆炸图与分型结合截面、上盖加工与 9 处螺纹说明、上盖三面激光打标三视图及下盖加工说明。 |
+
+加工重点说明（详见制造说明 PDF）：
+- **分型结合边：** 上盖与下盖之间的外侧分型结合边请保持直角齐平对接（内止口高 `0.8 mm`），仅在上盖顶面外周与下盖底面外周做 `C0.5` 倒角。
+- **螺纹与沉头孔：** 上盖共 9 处螺纹孔（四角 `4× M3-6H` 深 11 盲孔、`2× M3-6H` 深 4 盲孔、风扇位 `3× M2-6H THRU` 通孔）；下盖四角为 `4× Ø3.2` 贯穿孔（底面沉头 `Ø6.23`）。
+- **表面处理与打标：** 铝合金 CNC 机加工 → 阳极氧化 → 上盖三面激光打标（顶面 `OmniCore SDR` / `LOCK` / `DONE` / `RESET` / `RGB` / `USER`，左端面 `PPS` / `REF` / `USB3` / `DEBUG`，右端面 `TX2` / `RX2` / `RX1` / `TX1`）。
+
+### 双层亚克力保护板
+
+目录：[3D Model/Acrylic](3D%20Model/Acrylic/)。轻量化双层 `3 mm` 激光切割亚克力保护板方案（外形 `120 × 70 mm`），上板预留 RJ45 网口避让槽并支持 `20 × 20 × 6.25 mm` 三孔风扇内装。
+
+<p align="center">
+  <img src="3D%20Model/Acrylic/Assembly_Guide.png" alt="OmniCore SDR 双层亚克力保护板装配示意图" width="800" />
+</p>
+
+| 文件 | 内容与用途 |
+| --- | --- |
+| [Top_3mm.dxf](3D%20Model/Acrylic/Top_3mm.dxf) | 3 mm 亚克力上板激光切割图纸（含网口避让开槽、四角 `4× Ø3.4` M3 通孔及风扇 `3× 4.0 × 2.0 mm` 斜长孔）。 |
+| [Bottom_3mm.dxf](3D%20Model/Acrylic/Bottom_3mm.dxf) | 3 mm 亚克力底板激光切割图纸。 |
+| [Top_1to1_Check.pdf](3D%20Model/Acrylic/Top_1to1_Check.pdf) | A4 原寸（100%）打印核孔样张，带 `50 mm` 标尺，建议切板前打印核对实物风扇孔距。 |
+| [Assembly_Guide.png](3D%20Model/Acrylic/Assembly_Guide.png) | 上板加工尺寸与侧向装配净距示意（名义高度 `13.00 mm`，风扇至 U1 净距 `2.15 mm`，板背至底板净距 `3.95 mm`）。 |
+
+### FDM 3D 打印外壳
+
+目录：[3D Model/FDM](3D%20Model/FDM/)。每个零件均同时提供 STEP 与 STL 文件，适用于常规 FDM 3D 打印制作。
+
+| 文件 | 零件与用途 |
+| --- | --- |
+| [FDM_Upper.step](3D%20Model/FDM/FDM_Upper.step) / [FDM_Upper.stl](3D%20Model/FDM/FDM_Upper.stl) | 打印版上壳，与下壳组成外壳主体。 |
+| [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | 打印版下壳，用于容纳与固定 PCB。 |
+| [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | 外壳按键件，将外部按压传递至 PCB 按键。 |
+| [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | 按键支架，用于按键件的安装与定位。 |
+
 <a id="hardware-photos"></a>
 
 ## 硬件实拍
@@ -177,7 +236,7 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 
 | 仓库 | 内容 |
 | --- | --- |
-| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | 本仓库：Altium Designer 工程、原理图、PCB、集成元件库及 FDM / CNC 外壳结构文件。 |
+| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | 本仓库：Altium Designer 工程、原理图、PCB、集成元件库及 CNC / 亚克力 / FDM 外壳结构文件。 |
 | [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | Zynq-7020 / AD9361 FPGA 与 no-OS 固件、CH32H417 USB 3.0 桥接固件、FT2232 JTAG EEPROM 工具。 |
 | [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | 跨平台（Windows / Linux / macOS）主机端运行库、`och` 命令行工具、C/C++ SDK、SoapySDR 插件与 MATLAB / Simulink 工具箱。 |
 | [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | 板端 Linux 镜像：SDK 命令固件运行在用户态（USB 3.0 / OCH 用法不变），另有以太网 libiio 通路。 |

@@ -6,7 +6,7 @@
 
 OmniCore SDR is a software-defined radio transceiver built on **AD9361 + Zynq-7020 + CH32H417**. The 8-layer board carries two receive and two transmit RF chains, high-speed USB 3.0, Gigabit Ethernet, an external reference clock input, and a separate USB debug port.
 
-This repository holds the hardware design sources and the enclosure files: the Altium Designer project, schematics, PCB, and integrated component library, plus STEP, STL, and drawings for both an FDM and a CNC enclosure. Firmware, the board-side Linux, and the host software live in their own repositories.
+This repository holds the hardware design sources and the enclosure files: the Altium Designer project, schematics, PCB, and integrated component library, plus enclosure models and manufacturing drawings for **CNC aluminum**, **dual-layer acrylic**, and **FDM 3D-printed** options. Firmware, the board-side Linux, and the host software live in their own repositories.
 
 <p align="center">
   <img src="docs/images/omnicore-sdr-overview.webp" alt="OmniCore SDR project overview" width="720" />
@@ -18,6 +18,7 @@ This repository holds the hardware design sources and the enclosure files: the A
 - [Hardware architecture](#hardware-architecture)
 - [Project and schematic files](#design-files)
 - [PCB fabrication](#pcb)
+- [Enclosures and 3D models](#enclosures)
 - [Hardware photos](#hardware-photos)
 - [Related repositories](#related-projects)
 - [License](#license)
@@ -160,6 +161,64 @@ These parameters come from the project's manufacturing notes. When ordering, go 
 
 The board has BGA, QFN, and 0402 parts. RF traces, USB 3.0 differential pairs, AD9361 LVDS, and DDR3 routing all depend on the stack-up and impedance design; if you convert to another EDA format or change the stack-up, re-check footprints, rules, and trace parameters.
 
+<a id="enclosures"></a>
+
+## Enclosures and 3D models
+
+The [3D Model](3D%20Model/) directory provides three mechanical options: a **CNC aluminum enclosure**, a **dual-layer acrylic protective plate set**, and an **FDM 3D-printed enclosure**. All STEP and DXF files use millimeter units; import STL files in millimeters as well.
+
+### CNC aluminum enclosure
+
+Directory: [3D Model/CNC](3D%20Model/CNC/). The updated CNC enclosure is a two-piece anodized aluminum design (`124.2 × 74.2 × 22.1 mm` assembled) with integrated heatsink fins, a recessed fan bay, full I/O and SMA cutouts, and three-face laser marking.
+
+<p align="center">
+  <img src="docs/images/cnc-enclosure-render-ports.jpg" alt="OmniCore SDR CNC aluminum enclosure render (ports side angled view)" width="800" />
+</p>
+
+<p align="center">
+  <img src="docs/images/cnc-enclosure-render-rf.jpg" alt="OmniCore SDR CNC aluminum enclosure render (RF SMA side angled view)" width="800" />
+</p>
+
+<p align="center">
+  <img src="docs/images/cnc-enclosure-render-top.jpg" alt="OmniCore SDR CNC aluminum enclosure render (top view)" width="800" />
+</p>
+
+| File | Contents and purpose |
+| --- | --- |
+| [OmniCoreSDR-CNC外壳装配模型.step](3D%20Model/CNC/OmniCoreSDR-CNC%E5%A4%96%E5%A3%B3%E8%A3%85%E9%85%8D%E6%A8%A1%E5%9E%8B.step) | Complete 3D assembly CAD model for the CNC upper and lower shells. |
+| [OmniCoreSDR-CNC外壳制造说明.pdf](3D%20Model/CNC/OmniCoreSDR-CNC%E5%A4%96%E5%A3%B3%E5%88%B6%E9%80%A0%E8%AF%B4%E6%98%8E.pdf) | 4-page manufacturing package: exploded assembly and mating cross-section, upper shell machining and thread callouts, three-face laser marking views, and lower shell machining notes. |
+
+Key fabrication notes (refer to the PDF drawing for full details):
+- **Mating seam:** keep the outer parting edge between the upper and lower shells square (no external chamfer at the seam, `0.8 mm` internal rabbet); outer top and bottom perimeter edges use `C0.5` chamfer.
+- **Threads and fasteners:** 9 tapped holes on the upper shell (`4× M3-6H` depth 11 mm at the corners, `2× M3-6H` depth 4 mm blind holes, and `3× M2-6H THRU` for the fan); 4 countersunk through-holes (`Ø3.2`, `Ø6.23` counterbore) on the lower shell.
+- **Finish and marking:** CNC machining → anodizing → laser marking on the top (`OmniCore SDR`, `LOCK`, `DONE`, `RESET`, `RGB`, `USER`), left port face (`PPS`, `REF`, `USB3`, `DEBUG`), and right RF face (`TX2`, `RX2`, `RX1`, `TX1`).
+
+### Dual-layer acrylic protective plates
+
+Directory: [3D Model/Acrylic](3D%20Model/Acrylic/). A lightweight `120 × 70 mm` top/bottom `3 mm` laser-cut acrylic sandwich with an RJ45 cutout and internal mounting slots for a `20 × 20 × 6.25 mm` 3-hole fan.
+
+<p align="center">
+  <img src="3D%20Model/Acrylic/Assembly_Guide.png" alt="OmniCore SDR dual-layer acrylic protective plate assembly guide" width="800" />
+</p>
+
+| File | Contents and purpose |
+| --- | --- |
+| [Top_3mm.dxf](3D%20Model/Acrylic/Top_3mm.dxf) | 3 mm acrylic top plate laser-cutting profile (RJ45 relief cutout, `4× Ø3.4` M3 corner holes, and `3× 4.0 × 2.0 mm` fan mounting slots). |
+| [Bottom_3mm.dxf](3D%20Model/Acrylic/Bottom_3mm.dxf) | 3 mm acrylic bottom plate laser-cutting profile. |
+| [Top_1to1_Check.pdf](3D%20Model/Acrylic/Top_1to1_Check.pdf) | 1:1 A4 printable template (with 50 mm scale bar) to verify physical fan hole alignment before laser cutting. |
+| [Assembly_Guide.png](3D%20Model/Acrylic/Assembly_Guide.png) | Top dimensions and side-view stack-up / clearance diagram (`13.00 mm` nominal height, `2.15 mm` fan-to-U1 clearance, `3.95 mm` bottom clearance). |
+
+### FDM 3D-printed enclosure
+
+Directory: [3D Model/FDM](3D%20Model/FDM/). Provided in both STEP and STL formats for 3D printing.
+
+| File | Part and purpose |
+| --- | --- |
+| [FDM_Upper.step](3D%20Model/FDM/FDM_Upper.step) / [FDM_Upper.stl](3D%20Model/FDM/FDM_Upper.stl) | 3D-printed upper shell. |
+| [FDM_Lower.step](3D%20Model/FDM/FDM_Lower.step) / [FDM_Lower.stl](3D%20Model/FDM/FDM_Lower.stl) | 3D-printed lower shell that holds and mounts the PCB. |
+| [FDM_Button.step](3D%20Model/FDM/FDM_Button.step) / [FDM_Button.stl](3D%20Model/FDM/FDM_Button.stl) | External button cap. |
+| [FDM_Button_Carrier.step](3D%20Model/FDM/FDM_Button_Carrier.step) / [FDM_Button_Carrier.stl](3D%20Model/FDM/FDM_Button_Carrier.stl) | Button carrier for positioning and mounting the button cap. |
+
 <a id="hardware-photos"></a>
 
 ## Hardware photos
@@ -178,7 +237,7 @@ The board has BGA, QFN, and 0402 parts. RF traces, USB 3.0 differential pairs, A
 
 | Repository | Contents |
 | --- | --- |
-| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | This repository: Altium Designer project, schematics, PCB, component library, and FDM / CNC enclosure files. |
+| [OmniCore-SDR-Hardware](https://github.com/Liren66/OmniCore-SDR-Hardware) | This repository: Altium Designer project, schematics, PCB, component library, and CNC / Acrylic / FDM enclosure files. |
 | [OmniCore-SDR-Firmware](https://github.com/Liren66/OmniCore-SDR-Firmware) | Zynq-7020 / AD9361 FPGA and no-OS firmware, CH32H417 USB 3.0 bridge firmware, and FT2232 JTAG EEPROM tool. |
 | [OmniCore-SDR-Host](https://github.com/Liren66/OmniCore-SDR-Host) | Cross-platform (Windows / Linux / macOS) host runtime library, `och` CLI, C/C++ SDK, SoapySDR plugin, and MATLAB / Simulink toolbox. |
 | [OmniCore-SDR-Linux](https://github.com/Liren66/OmniCore-SDR-Linux) | Board-side Linux image: the SDK command firmware in user space (USB 3.0 / OCH unchanged) plus libiio over Ethernet. |
