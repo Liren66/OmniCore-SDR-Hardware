@@ -106,7 +106,7 @@ Rails are enabled in the order 1.0 V → 1.8 V → 3.3 V / 1.35 V.
 
 The hardware is designed in **Altium Designer**. Open the project from [OmniCore_SDR.PrjPcb](OmniCore_SDR.PrjPcb) to see the schematics, PCB, and libraries together.
 
-You can also view the [schematics](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=schematic) and [PCB layout](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=pcb) in your browser with ECAD Forge.
+ECAD Forge · [Schematics](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=schematic) · [PCB layout](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=pcb)
 
 ### Project, PCB, and library
 

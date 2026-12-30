@@ -106,7 +106,7 @@ CH32H417 承担高速数据桥接和设备控制。Type-C 接口使用 HD3SS3220
 
 硬件设计使用 **Altium Designer**。从 [OmniCore_SDR.PrjPcb](OmniCore_SDR.PrjPcb) 打开工程，可以统一查看原理图、PCB 与配套库文件。
 
-也可以用 ECAD Forge 在浏览器中查看[原理图](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=schematic)和 [PCB 布局](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=pcb)。
+ECAD Forge · [原理图](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=schematic) · [PCB 布局](https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FLiren66%2FOmniCore-SDR-Hardware%2Ftree%2Fmain&view=pcb)
 
 ### 工程、PCB 与元件库
 
